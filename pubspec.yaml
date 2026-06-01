@@ -1,0 +1,37 @@
+name: health365
+description: "Health365 by AMS - 건강 모니터링 앱"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # WebView — PHP 포털 화면을 그대로 로드 (뼈와 혈관)
+  flutter_inappwebview: ^6.1.5
+
+  # 카메라 — PPG 맥박 측정 (Flutter 네이티브)
+  camera: ^0.11.0
+
+  # 권한 요청
+  permission_handler: ^11.4.0
+
+  # 안전 저장소 (토큰)
+  flutter_secure_storage: ^9.2.4
+
+  # 네트워크 상태
+  connectivity_plus: ^6.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

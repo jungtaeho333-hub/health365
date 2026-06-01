@@ -1,0 +1,55 @@
+workflows:
+  ios-testflight:
+    name: Health365 iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2  # Apple Silicon Mac
+
+    environment:
+      flutter: 3.44.0
+      xcode: latest
+      cocoapods: default
+      # ── App Store Connect API (Codemagic 환경변수로 설정) ──
+      vars:
+        BUNDLE_ID: com.ams88.health365
+        APP_STORE_APPLE_ID: "6743xxx"  # App Store Connect에서 확인
+      # ── 서명 (Codemagic Code Signing에서 자동 관리) ──
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.ams88.health365
+
+    scripts:
+      - name: Flutter pub get
+        script: flutter pub get
+
+      - name: Pod install
+        script: |
+          cd ios
+          pod install --repo-update
+
+      - name: Flutter build IPA
+        script: |
+          flutter build ipa \
+            --release \
+            --export-options-plist=/Users/builder/export_options.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+
+    publishing:
+      app_store_connect:
+        # Codemagic App Store Connect API Key (환경변수)
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
+        beta_groups:
+          - "Internal Testers"
+
+      email:
+        recipients:
+          - jungtaeho333@gmail.com
+        notify:
+          success: true
+          failure: true
